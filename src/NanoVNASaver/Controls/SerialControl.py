@@ -83,10 +83,18 @@ class SerialControl(Control):
         intput_layout = QtWidgets.QHBoxLayout()
         intput_layout.addWidget(QtWidgets.QLabel("Port"), stretch=0)
         intput_layout.addWidget(self.inp_port, stretch=1)
+
         intput_layout.addWidget(self.btn_rescan, stretch=0)
         self.layout.addRow(intput_layout)
 
         button_layout = QtWidgets.QHBoxLayout()
+        ###############################################################
+        #  Get sweep parameters from device?
+        ###############################################################
+        self.cb_freq = QtWidgets.QCheckBox("get\nSweep")
+        self.cb_freq.setChecked(self.app.sweep_control.get_vnasweep())
+        self.cb_freq.stateChanged.connect(self.update_vna_sweep_state)
+        button_layout.addWidget(self.cb_freq)
 
         self.btn_toggle = QtWidgets.QPushButton("Connect to device")
         self.btn_toggle.setMinimumHeight(20)
@@ -107,6 +115,13 @@ class SerialControl(Control):
         self.update_settings_state(False)
 
         self.connected.connect(self.update_settings_state)
+
+    ###############################################################
+    #  Get sweep parameters from device?
+    ###############################################################
+    def update_vna_sweep_state(self) -> None:
+        vnasweep = self.cb_freq.isChecked()
+        self.app.sweep_control.set_vnasweep(vnasweep)
 
     def rescanSerialPort(self):
         self.inp_port.clear()
@@ -173,6 +188,12 @@ class SerialControl(Control):
         self.btn_toggle.repaint()
 
         self.connected.emit(True)
+        ###############################################################
+        #  Get sweep parameters from device?
+        ###############################################################
+        self.cb_freq.setEnabled(False)
+        if self.cb_freq.isChecked():
+            return
 
         try:
             frequencies = self.app.vna.read_frequencies()
@@ -214,6 +235,10 @@ class SerialControl(Control):
             self.interface.close()
             self.btn_toggle.setText("Connect to device")
             self.btn_toggle.repaint()
+            ###############################################################
+            #  Get sweep parameters from device?
+            ###############################################################
+            self.cb_freq.setEnabled(True)
 
             self.connected.emit(False)
 

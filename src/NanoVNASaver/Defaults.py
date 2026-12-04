@@ -129,6 +129,10 @@ class SweepConfig:
     center: str = ""
     span: str = ""
     segments: str = "1"
+    ###############################################################
+    #  Get sweep parameters from device?
+    ###############################################################
+    vna_sweep: bool = False
 
 
 @dataclass

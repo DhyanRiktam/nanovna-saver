@@ -53,10 +53,16 @@ class FrequencyInputWidget(QtWidgets.QLineEdit):
 
 
 class SweepControl(Control):
+    ###############################################################
+    #  Get sweep parameters from device?
+    ###############################################################
+    vna_sweep = bool()
+    
     def __init__(self, app: "vna_app"):
         super().__init__(app, "Sweep control")
 
         sweep_settings = self.get_settings()
+        self.vna_sweep = sweep_settings.vna_sweep
 
         line = QtWidgets.QFrame()
         line.setFrameShape(QtWidgets.QFrame.Shape.VLine)
@@ -146,6 +152,15 @@ class SweepControl(Control):
         btn.setShortcut(QtCore.Qt.Key.Key_Escape)
         btn.setDisabled(True)
         return btn
+    
+    ###############################################################
+    #  Get sweep parameters from device?
+    ###############################################################
+    def get_vnasweep(self) -> bool:
+        return self.vna_sweep
+
+    def set_vnasweep(self, vnasweep: bool):
+        self.vna_sweep = vnasweep
 
     def get_start(self) -> int:
         return self.inputs["Start"].get_freq()
@@ -256,6 +271,10 @@ class SweepControl(Control):
         settings.center = self.inputs["Center"].text()
         settings.span = self.inputs["Span"].text()
         settings.segments = self.input_segments.text()
+        ###############################################################
+        #  Get sweep parameters from device?
+        ###############################################################
+        settings.vna_sweep = self.vna_sweep
 
     def update_text(self) -> None:
         cal_ds = self.app.calibration.dataset
