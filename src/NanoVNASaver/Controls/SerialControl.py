@@ -192,7 +192,7 @@ class SerialControl(Control):
         #  Get sweep parameters from device?
         ###############################################################
         self.cb_freq.setEnabled(False)
-        if self.cb_freq.isChecked():
+        if not self.cb_freq.isChecked():
             return
 
         try:
