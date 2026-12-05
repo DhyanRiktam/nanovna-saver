@@ -1,7 +1,7 @@
 [project]
 name="NanoVNASaver"
-version = "0.7.3.852"
-description="GUI for the NanoVNA and derivates"
+version = "0.7.3.852863"
+description="GUI for the NanoVNA and derivates - DhyanRiktam testversion"
 authors = [
     { name = "Rune B. Broberg", email = "NanoVNA-Saver@users.noreply.github.com" }
 ]
